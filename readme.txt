@@ -3,8 +3,8 @@ Contributors: ThemeHunk
 Author URI: : https://www.themehunk.com/
 Tags: compare, compare for woocommerce, compare product, product compare, product comparison
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 1.4.3
+Tested up to: 7.2
+Stable tag: 1.4.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,10 @@ Yes, You can translate our plugin to desired language.
 5. Pro Version
 
 == Changelog ==
+
+= 1.4.4 =
+* Fix: WordPress 7.2 compatibility - replaced jQuery functions flagged as deprecated by jQuery Migrate 3.6.0.
+* Fix: Declared missing jQuery and Dashicons dependencies for admin assets.
 
 = 1.4.3 =
 * New: Product description tags not rendering issue resolved.

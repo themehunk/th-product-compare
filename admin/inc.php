@@ -132,7 +132,7 @@ class th_product_compare
 
         if (isset($_GET['page']) && $_GET['page'] == 'th-product-compare') {
             wp_enqueue_style('tpcp-color-picker', TH_PRODUCT_URL . 'assets/color/nano.min.css', false, TH_PRODUCT_VERSION);
-            wp_enqueue_style('th-product-compare-style', TH_PRODUCT_URL . 'assets/style.css', false, TH_PRODUCT_VERSION);
+            wp_enqueue_style('th-product-compare-style', TH_PRODUCT_URL . 'assets/style.css', array('dashicons'), TH_PRODUCT_VERSION);
             wp_enqueue_style('th-product-compare-style-mobile', TH_PRODUCT_URL . 'assets/style-mobile.css', false, TH_PRODUCT_VERSION);
             wp_enqueue_script('tpcp-color-picker', TH_PRODUCT_URL . 'assets/color/pickr.es5.min.js', array('jquery'), TH_PRODUCT_VERSION, true);
 
@@ -151,8 +151,8 @@ class th_product_compare
     }
     public function enque_for_page_editing()
     {
-        wp_enqueue_style('th-product-compare-style-single-page', TH_PRODUCT_URL . 'assets/single-page-setting-back.css', false, TH_PRODUCT_VERSION);
-        wp_enqueue_script('tpcp-product-js-single-page', TH_PRODUCT_URL . 'assets/js/single-page.js', [], TH_PRODUCT_VERSION, true);
+        wp_enqueue_style('th-product-compare-style-single-page', TH_PRODUCT_URL . 'assets/single-page-setting-back.css', array('dashicons'), TH_PRODUCT_VERSION);
+        wp_enqueue_script('tpcp-product-js-single-page', TH_PRODUCT_URL . 'assets/js/single-page.js', array('jquery'), TH_PRODUCT_VERSION, true);
         wp_localize_script(
             'tpcp-product-js-single-page',
             'th_product',

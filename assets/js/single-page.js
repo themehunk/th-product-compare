@@ -4,7 +4,7 @@
     createOwnShortcode: function () {
       // show and hide container
       // wrap-input-product
-      jQuery(document).mouseup(function (e) {
+      jQuery(document).on("mouseup", function (e) {
         let searchWrap = $(".wrap-input-product");
         if (!searchWrap.is(e.target) && searchWrap.has(e.target).length === 0) {
           searchWrap.removeClass("active");

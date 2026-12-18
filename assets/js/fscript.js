@@ -96,14 +96,14 @@ let TPCP_COMPARE_LIMIT = null;
       if (!getCustomAttrs.length > 1) return;
       for (let i = 0; i < getCustomAttrs.length; i++) {
         const attrRow = $(getCustomAttrs[i]);
-        const rowTitle = $.trim(attrRow.find(".left-title > span").text());
+        const rowTitle = attrRow.find(".left-title > span").text().trim();
         const attrTds = attrRow.find("td");
         const table = attrRow.closest(".product-table-configure");
         const compareRow = table.find("tr.th-custom-attr");
         for (let i2 = 0; i2 < compareRow.length; i2++) {
           if (i2 > i) {
             const row2 = $(compareRow[i2]);
-            const compareRowTitle = $.trim(row2.find(".left-title > span").text());
+            const compareRowTitle = row2.find(".left-title > span").text().trim();
             if (compareRowTitle == rowTitle) {
               let findTd = row2.find("td");
               $.each(findTd, function (index) {
@@ -557,7 +557,7 @@ thCompare.updateCompareLimitUI();
       }
     },
     removeAddmorePopup: function () {
-      $(document).mouseup(function (e) {
+      $(document).on("mouseup", function (e) {
         let searchWrap = $(".th-add-more-product-container");
         let inner = searchWrap.find(".th-add-more-product-inner");
         if (!inner.is(e.target) && inner.has(e.target).length === 0) {
@@ -573,7 +573,7 @@ thCompare.updateCompareLimitUI();
     footerSEarch: function () {
       let container_ = $(".th-add-more-product-container");
       if (container_.length) {
-        container_.find(".th-search-product-input >input").keyup(function () {
+        container_.find(".th-search-product-input >input").on("keyup", function () {
           let this_input = $(this);
           if (tpcpSearchTimer) clearTimeout(tpcpSearchTimer);
           tpcpSearchTimer = setTimeout(function () {
@@ -790,7 +790,7 @@ thCompare.updateCompareLimitUI();
         container_.css("cursor", "grab");
       }
       if (isMobile) {
-        container_.scroll(function (event) {
+        container_.on("scroll", function (event) {
           let container = $(this);
           let getLeft = container.scrollLeft();
           getLeft = getLeft > 1 ? getLeft - 1 : getLeft;

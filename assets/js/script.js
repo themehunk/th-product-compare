@@ -130,7 +130,7 @@ function tpcpSplitAtleastText(text) {
       }
     },
     tab: function () {
-      $("[data-group-tabs][data-tab]").click(function (e) {
+      $("[data-group-tabs][data-tab]").on("click", function (e) {
         e.preventDefault();
         let BTN = $(this);
         let getTAbGRoup = BTN.attr("data-group-tabs");
@@ -374,7 +374,7 @@ function tpcpSplitAtleastText(text) {
       $(document).on( "input change", "[data-th-save]", TH.enableSaveButton);
     },
     singlePageShow: function () {
-      $('input[value="auto-single-page"]').change(function () {
+      $('input[value="auto-single-page"]').on("change", function () {
         let button = $(this);
         if (button.prop("checked") == true) {
           $(".automatically-add-compare").addClass("active");
@@ -591,7 +591,7 @@ function tpcpSplitAtleastText(text) {
     createOwnShortcode: function () {
       // show and hide container
       // wrap-input-product
-      jQuery(document).mouseup(function (e) {
+      jQuery(document).on("mouseup", function (e) {
         let searchWrap = $(".wrap-input-product");
         if (!searchWrap.is(e.target) && searchWrap.has(e.target).length === 0) {
           searchWrap.removeClass("active");
